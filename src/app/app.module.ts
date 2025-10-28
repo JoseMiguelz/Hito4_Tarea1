@@ -1,20 +1,21 @@
 import { NgModule } from '@angular/core';
-import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 
-import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { ListaPalabrasComponent } from './components/lista-palabras/lista-palabras.component';
+import { FormPalabraComponent } from './components/form-palabra/form-palabra.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    ListaPalabrasComponent,
+    FormPalabraComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
-  ],
-  providers: [
-    provideClientHydration(withEventReplay())
+    FormsModule
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

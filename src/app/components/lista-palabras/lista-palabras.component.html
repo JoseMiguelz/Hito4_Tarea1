@@ -1,0 +1,14 @@
+<h2>Lista de Palabras</h2>
+
+<ul>
+  <li *ngFor="let palabra of palabras">
+    <span *ngIf="palabraEditar?.id !== palabra.id">{{ palabra.texto }}</span>
+
+    <input *ngIf="palabraEditar?.id === palabra.id"
+           [(ngModel)]="palabraEditar.texto" />
+
+    <button *ngIf="palabraEditar?.id !== palabra.id" (click)="editar(palabra)">Editar</button>
+    <button *ngIf="palabraEditar?.id === palabra.id" (click)="actualizar()">Guardar</button>
+    <button (click)="eliminar(palabra.id)">Eliminar</button>
+  </li>
+</ul>
